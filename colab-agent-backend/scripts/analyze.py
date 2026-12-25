@@ -1,4 +1,4 @@
-"""#033: Codex default model vs Codex pointed at a Colab-hosted open model. Tables + chart.
+"""Codex default model vs Codex pointed at a Colab-hosted open model. Tables + chart.
 CU accounting comes from results/cu_log.csv (colab usage readings) and results/session.json (start/stop epochs)."""
 import csv, json, os, statistics as st
 import numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -57,5 +57,5 @@ for i, (d, c) in enumerate(zip(out, cost)):
     ax[2].text(i, c * 100 * 1.02, t, ha="center", fontsize=8)
 ax[2].set_ylabel("¢ per task"); ax[2].set_title("Cost per task: API-equivalent vs Colab CU"); ax[2].set_ylim(0, max(cost) * 100 * 1.35)
 for a_ in ax: a_.set_xticks(x); a_.set_xticklabels([lab[a] for a in arms], fontsize=8)
-fig.suptitle("#033 Colab as your agent's backend: Codex CLI on its default model vs an open coder served from Colab")
+fig.suptitle("Colab as your agent's backend: Codex CLI on its default model vs an open coder served from Colab")
 fig.tight_layout(); fig.savefig(f"{R}/chart.png", dpi=110)

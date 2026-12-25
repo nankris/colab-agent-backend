@@ -1,4 +1,4 @@
-# #033 — Colab as your agent's backend
+# Colab as your agent's backend
 
 Codex CLI 0.162.1 on its normal ChatGPT Plus backend vs the same Codex CLI pointed at an open coder model served from a Colab GPU.
 
@@ -6,8 +6,8 @@ Codex CLI 0.162.1 on its normal ChatGPT Plus backend vs the same Codex CLI point
 |---|---|
 | Engine | Ollama 0.40.4 on the Colab VM (bound to 127.0.0.1:11434), reached over one `colab ssh --proxy-mode` ControlMaster tunnel (`scripts/tunnel.sh`), plus a local Responses-API stream shim (`scripts/responses_shim.py`) |
 | Model | `qwen3-coder:30b` (Qwen3-Coder-30B-A3B-Instruct, Ollama default 4-bit Q4_K_M), 64K context, q8_0 KV cache, flash attention |
-| GPU | 1× NVIDIA L4 24 GB (Colab session `codex-033`) |
-| CU used | **≈1.21 CU** (session 20:50:59–21:38:15 UTC, 0.79 h × 1.54 CU/h). Only ≈0.55 CU of that was allocation → last task; the rest was idle after a sandbox reboot cut the tunnel. Cap was 5 CU. |
+| GPU | 1× NVIDIA L4 24 GB (Colab session `colab-coder`) |
+| CU used | **≈1.21 CU** (session 20:50:59–21:38:15 UTC, 0.79 h × 1.54 CU/h). Only ≈0.55 CU of that was allocation → last task; the rest was idle after a local host restart cut the tunnel. Cap was 5 CU. |
 | Baseline | `gpt-6.1-sol` via ChatGPT Plus, two arms: default flags, and "lean" (same `--disable …`/web_search flags the Colab arm needed) |
 | Task set | `SUITE14` T01–T11 (small JS edit/fix tasks with `node test.js`), 2 reps per arm, 66 runs |
 
@@ -21,9 +21,9 @@ Codex CLI 0.162.1 on its normal ChatGPT Plus backend vs the same Codex CLI point
 See `writeup.md` and `results/chart.png`.
 
 ## Layout
-- `scripts/alloc_retry.sh` — retry `colab new -s codex-033 --gpu L4` (account was at its concurrent-session limit)
+- `scripts/alloc_retry.sh` — retry `colab new -s colab-coder --gpu L4` (account was at its concurrent-session limit)
 - `scripts/vm_setup.py`, `scripts/vm_serve.sh` — install/start Ollama and pull the model on the VM
-- `scripts/tunnel.sh` — ssh port-forward sandbox:18434 → VM:11434
+- `scripts/tunnel.sh` — ssh port-forward localhost:18434 → VM:11434
 - `scripts/responses_shim.py` — fixes Ollama's streamed `/v1/responses` (see writeup); listens on 18436
 - `scripts/logproxy.py` — request logger used while debugging the probe
 - `scripts/start_arms.sh`, `scripts/driver.sh`, `scripts/jobs_*.txt`, `scripts/lean_flags.txt` — run the arms

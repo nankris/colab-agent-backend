@@ -1,5 +1,5 @@
-# colab-agent-backend
+# Colab agent backend
 
-Experiment arms in this repo. Each folder has its own README, code, raw results, chart and verdict.
+Independent studies in this repository. Each folder contains its methods, code, results and conclusions.
 
-- [`033-colab-agent-backend`](033-colab-agent-backend/) #033 — Colab as your agent's backend
+- [Colab as your agent's backend](colab-agent-backend/)

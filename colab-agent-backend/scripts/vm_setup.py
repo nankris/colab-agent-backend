@@ -1,5 +1,5 @@
-# Runs on the Colab VM (colab exec -s codex-033 -f scripts/vm_setup.py).
-# Installs Ollama, starts `ollama serve` bound to 127.0.0.1:11434 (reached from the sandbox only through
+# Runs on the Colab VM (colab exec -s colab-coder -f scripts/vm_setup.py).
+# Installs Ollama, starts `ollama serve` bound to 127.0.0.1:11434 (reached from the local host only through
 # an SSH port-forward, never exposed publicly), and pulls the model.
 import subprocess, time, os, urllib.request, json
 MODEL = os.environ.get("TIG_MODEL", "qwen3-coder:30b")
